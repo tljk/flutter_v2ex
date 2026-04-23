@@ -614,7 +614,9 @@ class _TopicDetailState extends State<TopicDetail>
                         child: GestureDetector(
                           onTap: _scrollToTop,
                           child: Text(
-                            _detailModel != null ? _detailModel!.topicTitle : '',
+                            _detailModel != null
+                                ? _detailModel!.topicTitle
+                                : '',
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
                         ),
@@ -965,7 +967,7 @@ class _TopicDetailState extends State<TopicDetail>
                         reply: _replyList[index],
                         topicId: _detailModel!.topicId,
                         totalPage: _totalPage,
-                        key: UniqueKey(),
+                        key: ValueKey(_replyList[index].replyId),
                         queryReplyList: (replyMemberList, floorNumber,
                                 resultList, totalPage) =>
                             queryReplyList(replyMemberList, floorNumber,

@@ -246,7 +246,7 @@ class _TabBarListState extends State<TabBarList>
                     } else {
                       return ListItem(
                         topic: topicList[index],
-                        key: UniqueKey(),
+                        key: ValueKey(topicList[index].topicId),
                       );
                     }
                   },

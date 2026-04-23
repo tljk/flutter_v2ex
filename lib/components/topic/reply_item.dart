@@ -257,7 +257,7 @@ class _ReplyListItemState extends State<ReplyListItem>
       Uint8List.fromList(pngBytes),
       quality: 100,
       fileName:
-          "reply${reply.userName}_vvex${DateTime.now().toString().split('-').join()}",
+          "reply${reply.userName}_vvex${DateTime.now().toString().split('-').join()}.jpg",
       skipIfExists: true,
     );
     SmartDialog.dismiss();

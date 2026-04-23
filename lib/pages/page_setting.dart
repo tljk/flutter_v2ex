@@ -35,7 +35,10 @@ class _SettingPageState extends State<SettingPage> {
     // 读取缓存占用
     getCacheSize();
 
-    if (Platform.isAndroid || Platform.isIOS || Platform.isFuchsia) {
+    if (Platform.isAndroid ||
+        Platform.isIOS ||
+        Platform.isFuchsia ||
+        Platform.isOhos) {
       platform = 'mob';
     }
     if (Platform.isLinux || Platform.isMacOS || Platform.isWindows) {

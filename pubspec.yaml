@@ -65,7 +65,7 @@ dependencies:
     flutter_inappwebview: ^6.1.5
 
     # 图片&保存
-    extended_image: ^10.0.1
+    # extended_image: ^10.0.1
     cached_network_image: ^3.4.1
     saver_gallery: ^4.1.0
     # 图片选择&上传
@@ -90,6 +90,7 @@ dependencies:
 
     # 权限
     permission_handler: ^12.0.1
+    permission_handler_ohos: ^12.0.1
     # 桌面长按菜单
     quick_actions: ^1.1.0
     # 通知
@@ -115,7 +116,7 @@ dependencies:
     flutter_adaptive_scaffold: ^0.1.11
 
     scroll_to_index: ^3.0.1
-    google_fonts: ^6.3.2
+    # google_fonts: ^6.3.2
 
     # markdown 输入
     expandable: ^5.0.1
@@ -130,6 +131,56 @@ dependencies:
         git:
             url: https://github.com/skeyboy/flutter-scheme.git
             ref: master
+
+dependency_overrides:
+    animations:
+        git:
+            url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+            path: packages/animations
+    path_provider:
+        git:
+            url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+            path: packages/path_provider/path_provider
+            ref: br_path_provider-v2.1.5_ohos
+    flutter_inappwebview:
+        git:
+            url: https://gitcode.com/openharmony-sig/flutter_inappwebview.git
+            path: flutter_inappwebview
+    share_plus:
+        git:
+            url: https://gitcode.com/openharmony-sig/flutter_plus_plugins.git
+            path: packages/share_plus/share_plus
+            ref: br_share_plus-v12.0.1_ohos
+    permission_handler_ohos:
+        git:
+            url: https://gitcode.com/openharmony-sig/flutter_permission_handler.git
+            path: permission_handler_ohos
+            ref: br_v12.0.1_ohos
+    extended_text_field:
+        git:
+            url: https://gitcode.com/OpenHarmony-Flutter/fluttertpc_extended_text_field.git
+            ref: master
+    photo_manager:
+        git:
+            url: https://gitcode.com/openharmony_sig/photo_manager.git
+    # https://gitcode.com/OpenHarmony-Flutter/fluttertpc_wechat_assets_picker/commit/75604d601ff2b64a4712d67aaf1de306d955cf06?ref=main
+    package_info_plus:
+        git:
+            url: https://gitcode.com/openharmony-sig/flutter_plus_plugins.git
+            path: packages/package_info_plus/package_info_plus
+            ref: br_package_info_plus_v8.3.0_ohos
+    wechat_camera_picker:
+        git:
+            url: https://gitcode.com/openharmony-sig/fluttertpc_flutter_wechat_camera_picker.git
+            ref: br_v4.4.0_ohos
+    video_player:
+        git:
+            url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+            path: packages/video_player/video_player
+            ref: br_video_player-v2.9.2_ohos
+    wechat_assets_picker:
+        git:
+            url: https://gitcode.com/OpenHarmony-Flutter/fluttertpc_wechat_assets_picker.git
 
 dev_dependencies:
     flutter_test:

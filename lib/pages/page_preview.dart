@@ -46,7 +46,6 @@ class _ImagePreviewState extends State<ImagePreview>
   void initState() {
     // TODO: implement initState
     super.initState();
-    _requestPermission();
     // android();
     animationController = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 400));
@@ -80,25 +79,26 @@ class _ImagePreviewState extends State<ImagePreview>
 
   _requestPermission() async {
     Map<Permission, PermissionStatus> statuses = await [
-      Permission.storage,
-      // Permission.photos
+      // Permission.storage,
+      Permission.photos
     ].request();
 
-    final info = statuses[Permission.storage].toString();
-    // final photosInfo = statuses[Permission.photos].toString();
+    // final info = statuses[Permission.storage].toString();
+    final photosInfo = statuses[Permission.photos].toString();
 
-    logDebug('授权状态：$info');
-    // logDebug('相册授权状态：$photosInfo');
+    // logDebug('授权状态：$info');
+    logDebug('相册授权状态：$photosInfo');
   }
 
   void onSaveImg() async {
+    _requestPermission();
     SmartDialog.showLoading(msg: '保存中');
     var response = await Dio().get(imgList[initialPage],
         options: Options(responseType: ResponseType.bytes));
     final result = await SaverGallery.saveImage(
       Uint8List.fromList(response.data),
       quality: 100,
-      fileName: "pic_vvex${DateTime.now().toString().split('-').join()}",
+      fileName: "pic_vvex${DateTime.now().toString().split('-').join()}.jpg",
       skipIfExists: true,
     );
     SmartDialog.dismiss();
